@@ -1,108 +1,108 @@
-"PubMed Filters Report","Jan-Oct 2026","Generated 2026-11-05"
+"PubMed Filters Report","Jan-Nov 2026","Generated 2026-12-05"
 
 "Medline and PrePrints",""
-"Total",1481360
-"* MEDLINE",690108
-"* Exclude Preprints",1464152
-"* Preprint",17208
+"Total",1627766
+"* MEDLINE",769279
+"* Exclude Preprints",1607513
+"* Preprint",20253
 
 "Text Availability",""
-"* Abstract",1322604
-"* Free Full Text",946971
-"* Full Text",1450298
+"* Abstract",1453308
+"* Free Full Text",1043612
+"* Full Text",1593961
 
 "Associated Data",""
-"Associated Data",35149
+"Associated Data",37753
 
 "Language (only showing English)",""
-"English",1457503
-"English Abstract",18130
+"English",1601450
+"English Abstract",20021
 
 "Species",""
-"Humans",524892
-"Other Animals",185005
+"Humans",586449
+"Other Animals",205375
 
 "Sex",""
-"Male",281468
-"Female",300525
+"Male",314201
+"Female",335430
 
 "Age",""
-"Child: birth-18 years",76262
-"Newborn: birth-1 month",10579
-"Infant: birth-23 months",16113
-"Infant: 1-23 months",5534
-"Preschool Child: 2-5 years",22538
-"Child: 6-12 years",37232
-"Adolescent: 13-18 years",48068
-"Adult: 19+ years",228028
-"Young Adult: 19-24 years",54149
-"Adult: 19-44 years",149016
-"Middle Aged + Aged: 45+ years",173342
-"Middle Aged: 45-64 years",155066
-"Aged: 65+ years",115301
-"80 and over: 80+ years",28248
+"Child: birth-18 years",84911
+"Newborn: birth-1 month",11679
+"Infant: birth-23 months",17894
+"Infant: 1-23 months",6215
+"Preschool Child: 2-5 years",25102
+"Child: 6-12 years",41510
+"Adolescent: 13-18 years",53518
+"Adult: 19+ years",255298
+"Young Adult: 19-24 years",60250
+"Adult: 19-44 years",166563
+"Middle Aged + Aged: 45+ years",194376
+"Middle Aged: 45-64 years",173955
+"Aged: 65+ years",129516
+"80 and over: 80+ years",31741
 
 "Article Type (sorted)",""
-"Article Type Total (sum, overlaps)",696385
-"Review",195554
-"Case Reports",60073
-"Research Support, Non-U.S. Gov't",48063
-"Systematic Review",45723
-"Clinical Study",42254
-"Letter",40185
-"Editorial",29101
-"Comparative Study",25688
-"Published Erratum",22164
-"Clinical Trial",21961
-"Multicenter Study",19653
-"Controlled Clinical Trial",18400
-"Randomized Controlled Trial",18211
-"Observational Study",17427
-"Meta-Analysis",15638
-"Research Support, U.S. Gov't",9051
-"Comment",8987
-"Research Support, N.I.H., Extramural",7822
-"Validation Study",6573
-"News",4719
-"Retraction Notice",4463
-"Evaluation Study",3027
-"Electronic Supplementary Materials",2835
-"Video-Audio Media",2835
-"Books and Documents",2776
-"Clinical Trial Protocol",2407
-"Historical Article",2380
-"Conference Proceedings",1989
-"Clinical Trial, Phase II",1768
-"Consensus Statement",1539
-"Research Support, U.S. Gov't, Non-P.H.S.",1389
-"Clinical Trial, Phase III",1375
-"Guideline",1344
-"Practice Guideline",1290
-"Clinical Trial, Phase I",1178
-"Expression of Concern",887
-"Dataset",847
-"Introductory Journal Article",693
-"Equivalence Trial",671
-"Research Support, U.S. Gov't, P.H.S.",580
-"Pragmatic Clinical Trial",386
-"Biography",374
-"Clinical Trial, Veterinary",317
-"Randomized Controlled Trial, Veterinary",305
-"Interview",279
-"Research Support, N.I.H., Intramural",277
-"Retracted Publication",269
-"Clinical Trial, Phase IV",187
-"Twin Study",171
-"Personal Narrative",84
-"Webcast",67
-"Observational Study, Veterinary",61
-"Lecture",31
-"Address",22
-"Adaptive Clinical Trial",16
+"Article Type Total (sum, overlaps)",782532
+"Review",217444
+"Case Reports",65705
+"Research Support, Non-U.S. Gov't",61176
+"Systematic Review",50564
+"Clinical Study",47240
+"Letter",44012
+"Editorial",31941
+"Comparative Study",28851
+"Clinical Trial",24356
+"Published Erratum",24302
+"Multicenter Study",22185
+"Controlled Clinical Trial",20443
+"Randomized Controlled Trial",20227
+"Observational Study",19774
+"Meta-Analysis",17651
+"Research Support, U.S. Gov't",10799
+"Comment",9927
+"Research Support, N.I.H., Extramural",9395
+"Validation Study",7386
+"News",5225
+"Retraction Notice",5001
+"Evaluation Study",3397
+"Books and Documents",3245
+"Electronic Supplementary Materials",3205
+"Video-Audio Media",3205
+"Historical Article",2653
+"Clinical Trial Protocol",2603
+"Conference Proceedings",2254
+"Clinical Trial, Phase II",1953
+"Consensus Statement",1732
+"Research Support, U.S. Gov't, Non-P.H.S.",1597
+"Clinical Trial, Phase III",1503
+"Guideline",1447
+"Practice Guideline",1391
+"Clinical Trial, Phase I",1288
+"Dataset",1029
+"Expression of Concern",975
+"Introductory Journal Article",768
+"Equivalence Trial",752
+"Research Support, U.S. Gov't, P.H.S.",661
+"Pragmatic Clinical Trial",428
+"Biography",416
+"Clinical Trial, Veterinary",355
+"Research Support, N.I.H., Intramural",346
+"Randomized Controlled Trial, Veterinary",342
+"Retracted Publication",339
+"Interview",305
+"Clinical Trial, Phase IV",215
+"Twin Study",188
+"Personal Narrative",96
+"Webcast",75
+"Observational Study, Veterinary",70
+"Lecture",33
+"Address",23
+"Adaptive Clinical Trial",17
 "Corrected and Republished Article",12
-"Patient Education Handout",7
-"Collected Work",0
-"Festschrift",0
+"Patient Education Handout",8
+"Collected Work",1
+"Festschrift",1
 "Duplicate Publication",0
 "Research Support, American Recovery and Reinvestment Act",0
 
