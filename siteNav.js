@@ -37,6 +37,7 @@
     { title: 'PubMed ORCID Ranking',   href: '/orcid-ranking/orcid-ranking.html' },
     { title: 'PubMed ROR Ranking',     href: '/ror-ranking/ror-ranking.html' },
     { title: 'PubMed iCite Citation Gains', href: '/icite/icite.html' },
+    { title: 'PubMed Monthly Newsletter', href: '/newsletter/2026-11.html' },
     { title: 'Privacy',                href: '/privacy.html' }
   ];
 
