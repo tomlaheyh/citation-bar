@@ -1,86 +1,86 @@
-ROR Ranking YTD,2026,Jan-Oct,2025,Jan-Oct,Through 2026-10-31,Generated 2026-11-11
+ROR Ranking YTD,2026,Jan-Nov,2025,Jan-Nov,Through 2026-11-30,Generated 2026-12-06
 Section,Line,Rank,Name,Country,ROR,Papers,Pct_Of_All,Prior_YTD,Pct_Chg,Medline_Pct,PMC_Pct
-Universities,Top,1,Harvard University,United States,03vek6s52,24127,1.6,23829,1.3,49.6,55.3
-Universities,Top,2,Zhejiang University,China,00a2xv884,11971,0.8,11414,4.9,53.7,57.5
-Universities,Top,3,Shanghai Jiao Tong University,China,0220qvk04,11951,0.8,11192,6.8,55.3,55.7
-Universities,Top,4,University of Toronto,Canada,03dbr7087,11908,0.8,11326,5.1,50.2,51.2
-Universities,Top,5,Peking University,China,02v51f717,11082,0.7,10380,6.8,53.9,57.8
-Universities,Top,6,Sichuan University,China,011ashp19,9743,0.7,9347,4.2,55.3,55.5
-Universities,Top,7,Chinese Academy of Medical Sciences & PUMC,China,02drdmm93,9656,0.7,9694,-0.4,58.4,59.5
-Universities,Top,8,Fudan University,China,013q1eq08,9628,0.7,9269,3.9,55.7,55.9
-Universities,Top,9,Johns Hopkins University,United States,00za53h95,9557,0.6,9312,2.6,50.1,59.3
-Universities,Top,10,Capital Medical University,China,013xs5b60,9324,0.6,8570,8.8,57.6,60.7
-Universities,Top,11,Sun Yat-sen University,China,0064kty71,9068,0.6,9042,0.3,56.9,55.3
-Universities,Top,12,University of Pennsylvania,United States,00b30xv10,9045,0.6,8644,4.6,48.5,56.9
-Universities,Top,13,University College London,United Kingdom,02jx3x895,9040,0.6,8743,3.4,50.3,59.7
-Universities,Top,14,Stanford University,United States,00f54p054,8707,0.6,8276,5.2,46.9,57.7
-Universities,Top,15,University of Michigan,United States,00jmfr291,7634,0.5,7382,3.4,50.0,59.0
-Universities,Top,16,University of Washington,United States,00cvxb145,7596,0.5,7722,-1.6,50.1,60.1
-Universities,Top,17,Cornell University (incl. Weill Cornell),United States,05bnh6r87,7573,0.5,7466,1.4,46.9,55.8
-Universities,Top,18,Duke University,United States,00py81415,7534,0.5,7574,-0.5,49.8,58.0
-Universities,Top,19,University of Oxford,United Kingdom,052gg0110,7496,0.5,7070,6.0,50.5,64.8
-Universities,Top,20,University of Melbourne,Australia,01ej9dk98,7445,0.5,7311,1.8,56.5,54.9
-Universities,Top,21,Yale University,United States,03v76x132,7397,0.5,7245,2.1,48.7,58.3
-Universities,Top,22,"University of California, San Francisco",United States,043mz5j54,7202,0.5,6868,4.9,49.3,59.6
-Universities,Top,23,Universidade de São Paulo,Brazil,036rp1748,7128,0.5,6533,9.1,55.6,60.1
-Universities,Top,24,Nanjing Medical University,China,059gcgy73,7085,0.5,6985,1.4,59.3,60.8
-Universities,Top,25,Monash University,Australia,02bfwt286,6861,0.5,6725,2.0,55.8,53.0
-Universities,Top,26,University of Copenhagen,Denmark,035b05819,6848,0.5,6571,4.2,60.0,55.6
-Universities,Top,27,"University of California, Los Angeles",United States,046rm7j60,6673,0.5,6345,5.2,44.8,60.3
-Universities,Top,28,King's College London,United Kingdom,0220mzb33,6617,0.4,6141,7.8,49.8,58.3
-Universities,Top,29,University of Sydney,Australia,0384j8v12,6605,0.4,6419,2.9,53.8,52.7
-Universities,Top,30,Central South University,China,00f1zfq44,6527,0.4,6623,-1.4,56.9,55.3
-Universities,Top,31,Huazhong University of Science and Technology,China,00p991c53,6410,0.4,6232,2.9,54.2,59.6
-Universities,Top,32,New York University,United States,0190ak572,6118,0.4,5631,8.6,48.9,55.1
-Universities,Top,33,University of Pittsburgh (incl. UPMC),United States,01an3r305,6100,0.4,5789,5.4,49.7,58.5
-Universities,Top,34,All India Institute of Medical Sciences (all campuses),India,02dwcqs71,6079,0.4,5583,8.9,31.8,55.3
-Universities,Top,35,Imperial College London,United Kingdom,041kmwe10,6030,0.4,5811,3.8,47.5,60.1
-Universities,Top,36,Karolinska Institutet,Sweden,056d84691,6029,0.4,5737,5.1,59.7,66.0
-Universities,Top,37,Columbia University,United States,00hj8s172,5997,0.4,6097,-1.6,48.5,58.3
-Universities,Top,38,Southern Medical University,China,01vjw4z39,5749,0.4,5552,3.5,61.6,58.5
-Universities,Top,39,Zhengzhou University,China,04ypx8c21,5685,0.4,5465,4.0,55.3,54.5
-Universities,Top,40,Shandong University,China,0207yh398,5681,0.4,5675,0.1,54.3,53.1
-Universities,Top,41,University of British Columbia,Canada,03rmrcq20,5656,0.4,5593,1.1,51.3,52.7
-Universities,Top,42,Emory University,United States,03czfpz43,5628,0.4,5614,0.2,48.8,59.5
-Universities,Top,43,National University of Singapore,Singapore,01tgyzw49,5592,0.4,5363,4.3,46.9,53.2
-Universities,Top,44,The Ohio State University,United States,00rs6vg23,5515,0.4,5253,5.0,48.6,57.8
-Universities,Top,45,Seoul National University,South Korea,04h9pn542,5477,0.4,5118,7.0,50.9,61.4
-Universities,Top,45,Tsinghua University,China,03cve4549,5477,0.4,5253,4.3,43.9,48.6
-Universities,Top,47,University of California San Diego,United States,0168r3w48,5460,0.4,5421,0.7,50.2,63.3
-Universities,Top,48,Northwestern University,United States,000e0be47,5428,0.4,5244,3.5,47.3,57.9
-Universities,Top,49,University of North Carolina at Chapel Hill,United States,0130frc33,5419,0.4,5279,2.7,52.7,62.4
-Universities,Top,50,The University of Queensland,Australia,00rqy9422,5150,0.3,5046,2.1,56.7,53.7
-Universities,Other in group,,,,,897963,60.7,854024,5.1,48.4,58.0
-Universities,Group total,,,,,1216347,82.3,1162700,4.6,49.1,57.7
-Hospitals,Top,1,Mayo Clinic,United States,02qp3tb03,9068,0.6,8530,6.3,45.7,47.8
-Hospitals,Top,2,Assistance Publique – Hôpitaux de Paris,France,00pg5jh14,6854,0.5,6444,6.4,52.4,42.3
-Hospitals,Top,3,Charité – Universitätsmedizin Berlin,Germany,001w7jn25,4350,0.3,3989,9.0,54.5,61.6
-Hospitals,Top,4,Cleveland Clinic,United States,03xjacd83,4213,0.3,4018,4.9,46.7,47.9
-Hospitals,Top,5,The University of Texas MD Anderson Cancer Center,United States,04twxam07,3492,0.2,3306,5.6,53.1,58.0
-Hospitals,Top,6,Memorial Sloan Kettering Cancer Center,United States,02yrq0923,2515,0.2,2494,0.8,52.4,53.7
-Hospitals,Top,7,Chinese PLA General Hospital,China,04gw3ra78,1880,0.1,1751,7.4,59.5,62.4
-Hospitals,Top,8,Agostino Gemelli University Polyclinic,Italy,00rg70c39,1706,0.1,1602,6.5,47.4,58.1
-Hospitals,Top,9,Northwell Health,United States,02bxt4m23,1587,0.1,1402,13.2,43.5,47.0
-Hospitals,Top,10,Oslo University Hospital,Norway,00j9c2840,1576,0.1,1512,4.2,55.0,62.4
-Hospitals,Other in group,,,,,205957,13.9,188904,9.0,47.2,59.2
-Hospitals,Group total,,,,,241903,16.4,222739,8.6,47.6,58.1
-Government & research,Top,1,Chinese Academy of Sciences,China,034t30j35,21621,1.5,21696,-0.3,45.4,44.2
-Government & research,Top,2,CNRS,France,02feahw73,14207,1.0,14224,-0.1,52.1,51.4
-Government & research,Top,3,Inserm,France,02vjkv261,13413,0.9,12755,5.2,58.4,49.1
-Government & research,Top,4,US Department of Veterans Affairs (VA medical centers),United States,05rsv9s98,8837,0.6,8940,-1.2,48.5,59.0
-Government & research,Top,5,Helmholtz Association,Germany,0281dp749,6631,0.4,6506,1.9,49.5,68.8
-Government & research,Top,6,National Institutes of Health,United States,01cwqze88,5659,0.4,6265,-9.7,55.5,76.3
-Government & research,Top,7,CSIC (Spanish National Research Council),Spain,02gfc7t72,5048,0.3,4902,3.0,55.9,63.0
-Government & research,Top,8,Max Planck Society,Germany,01hhn8329,4345,0.3,4604,-5.6,51.3,65.4
-Government & research,Top,9,Chinese Academy of Agricultural Sciences,China,0313jb750,4169,0.3,4064,2.6,60.0,57.2
-Government & research,Top,10,Russian Academy of Sciences,Russia,05qrfxd25,3981,0.3,3853,3.3,53.3,50.9
-Government & research,Other in group,,,,,145009,9.8,141551,2.4,50.9,61.6
-Government & research,Group total,,,,,225487,15.2,222208,1.5,51.0,59.0
-All articles,University,,,,,1216347,82.3,1162700,4.6,49.1,57.7
-All articles,Hospital (no university),,,,,78430,5.3,71854,9.2,42.1,54.0
-All articles,Government & research (no university or hospital),,,,,47417,3.2,47664,-0.5,50.4,52.8
-All articles,"Unmatched: ROR, but in none of the groups above (company or umbrella only)",,,,,2885,0.2,2708,6.5,48.2,54.1
-All articles,"Unmatched: affiliation, no ROR matched",,,,,82654,5.6,75213,9.9,40.1,52.4
-All articles,Unmatched: no affiliation in the PubMed record,,,,,50896,3.4,52253,-2.6,15.5,34.4
-All articles,Unmatched total (not in the groups above),,,,,136435,9.2,130174,4.8,31.1,45.7
-All articles,Total articles,,,,,1478629,100.0,1412392,4.7,47.1,56.2
+Universities,Top,1,Harvard University,United States,03vek6s52,26528,1.6,26254,1.0,49.8,55.8
+Universities,Top,2,Shanghai Jiao Tong University,China,0220qvk04,13173,0.8,12388,6.3,55.6,55.9
+Universities,Top,3,Zhejiang University,China,00a2xv884,13140,0.8,12630,4.0,54.3,57.6
+Universities,Top,4,University of Toronto,Canada,03dbr7087,13008,0.8,12458,4.4,50.5,51.6
+Universities,Top,5,Peking University,China,02v51f717,12196,0.8,11486,6.2,54.1,57.9
+Universities,Top,6,Sichuan University,China,011ashp19,10770,0.7,10285,4.7,55.8,55.7
+Universities,Top,7,Chinese Academy of Medical Sciences & PUMC,China,02drdmm93,10590,0.7,10650,-0.6,58.8,59.8
+Universities,Top,8,Fudan University,China,013q1eq08,10588,0.7,10280,3.0,55.9,56.2
+Universities,Top,9,Johns Hopkins University,United States,00za53h95,10488,0.6,10297,1.9,50.0,59.4
+Universities,Top,10,Capital Medical University,China,013xs5b60,10274,0.6,9417,9.1,58.5,61.3
+Universities,Top,11,Sun Yat-sen University,China,0064kty71,9932,0.6,9942,-0.1,57.1,55.4
+Universities,Top,12,University of Pennsylvania,United States,00b30xv10,9921,0.6,9519,4.2,48.8,57.4
+Universities,Top,13,University College London,United Kingdom,02jx3x895,9880,0.6,9589,3.0,50.6,59.9
+Universities,Top,14,Stanford University,United States,00f54p054,9610,0.6,9248,3.9,46.6,57.9
+Universities,Top,15,University of Michigan,United States,00jmfr291,8381,0.5,8122,3.2,49.8,59.7
+Universities,Top,16,University of Washington,United States,00cvxb145,8380,0.5,8500,-1.4,50.0,61.0
+Universities,Top,17,Cornell University (incl. Weill Cornell),United States,05bnh6r87,8285,0.5,8237,0.6,47.2,56.2
+Universities,Top,18,Duke University,United States,00py81415,8259,0.5,8343,-1.0,50.4,58.2
+Universities,Top,19,University of Oxford,United Kingdom,052gg0110,8240,0.5,7850,5.0,50.3,65.1
+Universities,Top,20,University of Melbourne,Australia,01ej9dk98,8154,0.5,8087,0.8,56.2,54.9
+Universities,Top,21,Yale University,United States,03v76x132,8128,0.5,8002,1.6,48.7,58.4
+Universities,Top,22,"University of California, San Francisco",United States,043mz5j54,7940,0.5,7580,4.7,49.4,60.2
+Universities,Top,23,Universidade de São Paulo,Brazil,036rp1748,7866,0.5,7221,8.9,55.6,60.1
+Universities,Top,24,Nanjing Medical University,China,059gcgy73,7851,0.5,7798,0.7,60.0,60.8
+Universities,Top,25,University of Copenhagen,Denmark,035b05819,7521,0.5,7283,3.3,60.0,56.2
+Universities,Top,26,Monash University,Australia,02bfwt286,7508,0.5,7379,1.7,56.3,53.4
+Universities,Top,27,King's College London,United Kingdom,0220mzb33,7295,0.4,6842,6.6,50.2,58.3
+Universities,Top,28,"University of California, Los Angeles",United States,046rm7j60,7275,0.4,6984,4.2,45.6,61.1
+Universities,Top,29,University of Sydney,Australia,0384j8v12,7194,0.4,7057,1.9,54.2,53.1
+Universities,Top,30,Central South University,China,00f1zfq44,7152,0.4,7300,-2.0,56.9,55.4
+Universities,Top,31,Huazhong University of Science and Technology,China,00p991c53,7038,0.4,6870,2.4,54.5,60.2
+Universities,Top,32,New York University,United States,0190ak572,6697,0.4,6263,6.9,49.4,55.4
+Universities,Top,33,University of Pittsburgh (incl. UPMC),United States,01an3r305,6650,0.4,6359,4.6,50.1,59.3
+Universities,Top,34,Imperial College London,United Kingdom,041kmwe10,6618,0.4,6459,2.5,47.3,60.8
+Universities,Top,35,All India Institute of Medical Sciences (all campuses),India,02dwcqs71,6614,0.4,6132,7.9,31.9,55.1
+Universities,Top,36,Karolinska Institutet,Sweden,056d84691,6598,0.4,6330,4.2,59.9,66.4
+Universities,Top,37,Columbia University,United States,00hj8s172,6546,0.4,6706,-2.4,48.7,58.8
+Universities,Top,38,Southern Medical University,China,01vjw4z39,6336,0.4,6130,3.4,61.6,58.9
+Universities,Top,39,Shandong University,China,0207yh398,6269,0.4,6221,0.8,54.4,53.0
+Universities,Top,40,Zhengzhou University,China,04ypx8c21,6234,0.4,6039,3.2,55.3,54.3
+Universities,Top,41,Emory University,United States,03czfpz43,6197,0.4,6221,-0.4,48.8,60.3
+Universities,Top,42,University of British Columbia,Canada,03rmrcq20,6192,0.4,6135,0.9,51.6,52.9
+Universities,Top,43,National University of Singapore,Singapore,01tgyzw49,6149,0.4,5885,4.5,47.3,53.4
+Universities,Top,44,The Ohio State University,United States,00rs6vg23,6091,0.4,5741,6.1,48.8,58.3
+Universities,Top,45,University of California San Diego,United States,0168r3w48,6040,0.4,5994,0.8,50.4,63.3
+Universities,Top,46,Tsinghua University,China,03cve4549,6000,0.4,5775,3.9,44.4,48.8
+Universities,Top,47,Seoul National University,South Korea,04h9pn542,5994,0.4,5684,5.5,50.8,61.5
+Universities,Top,48,University of North Carolina at Chapel Hill,United States,0130frc33,5962,0.4,5801,2.8,52.1,62.9
+Universities,Top,49,Northwestern University,United States,000e0be47,5945,0.4,5755,3.3,47.3,58.5
+Universities,Top,50,The University of Queensland,Australia,00rqy9422,5655,0.3,5535,2.2,56.4,54.3
+Universities,Other in group,,,,,986271,60.7,942653,4.6,48.6,58.1
+Universities,Group total,,,,,1335690,82.2,1283197,4.1,49.4,57.9
+Hospitals,Top,1,Mayo Clinic,United States,02qp3tb03,9928,0.6,9371,5.9,46.1,48.2
+Hospitals,Top,2,Assistance Publique – Hôpitaux de Paris,France,00pg5jh14,7499,0.5,7161,4.7,53.1,42.2
+Hospitals,Top,3,Charité – Universitätsmedizin Berlin,Germany,001w7jn25,4760,0.3,4391,8.4,54.5,61.9
+Hospitals,Top,4,Cleveland Clinic,United States,03xjacd83,4608,0.3,4410,4.5,47.0,47.6
+Hospitals,Top,5,The University of Texas MD Anderson Cancer Center,United States,04twxam07,3842,0.2,3615,6.3,52.9,58.2
+Hospitals,Top,6,Memorial Sloan Kettering Cancer Center,United States,02yrq0923,2742,0.2,2742,0.0,52.9,54.1
+Hospitals,Top,7,Chinese PLA General Hospital,China,04gw3ra78,2083,0.1,1927,8.1,59.1,63.0
+Hospitals,Top,8,Agostino Gemelli University Polyclinic,Italy,00rg70c39,1876,0.1,1771,5.9,48.3,58.5
+Hospitals,Top,9,Northwell Health,United States,02bxt4m23,1767,0.1,1542,14.6,42.9,48.0
+Hospitals,Top,10,Oslo University Hospital,Norway,00j9c2840,1743,0.1,1648,5.8,55.0,62.1
+Hospitals,Other in group,,,,,226384,13.9,208914,8.4,47.6,59.5
+Hospitals,Group total,,,,,265799,16.4,246186,8.0,48.0,58.4
+Government & research,Top,1,Chinese Academy of Sciences,China,034t30j35,23634,1.5,23749,-0.5,45.7,44.0
+Government & research,Top,2,CNRS,France,02feahw73,15557,1.0,15697,-0.9,52.7,51.6
+Government & research,Top,3,Inserm,France,02vjkv261,14736,0.9,14118,4.4,58.5,49.2
+Government & research,Top,4,US Department of Veterans Affairs (VA medical centers),United States,05rsv9s98,9614,0.6,9772,-1.6,49.3,60.2
+Government & research,Top,5,Helmholtz Association,Germany,0281dp749,7278,0.4,7160,1.6,49.3,68.6
+Government & research,Top,6,National Institutes of Health,United States,01cwqze88,6271,0.4,6845,-8.4,54.7,76.9
+Government & research,Top,7,CSIC (Spanish National Research Council),Spain,02gfc7t72,5528,0.3,5439,1.6,56.3,63.2
+Government & research,Top,8,Max Planck Society,Germany,01hhn8329,4759,0.3,5056,-5.9,51.0,65.7
+Government & research,Top,9,Chinese Academy of Agricultural Sciences,China,0313jb750,4615,0.3,4474,3.2,59.3,57.2
+Government & research,Top,10,Russian Academy of Sciences,Russia,05qrfxd25,4442,0.3,4276,3.9,53.7,51.7
+Government & research,Other in group,,,,,159168,9.8,156222,1.9,50.9,61.8
+Government & research,Group total,,,,,247444,15.2,244931,1.0,51.0,59.1
+All articles,University,,,,,1335690,82.2,1283197,4.1,49.4,57.9
+All articles,Hospital (no university),,,,,86188,5.3,79516,8.4,42.5,54.1
+All articles,Government & research (no university or hospital),,,,,52143,3.2,52426,-0.5,50.3,53.0
+All articles,"Unmatched: ROR, but in none of the groups above (company or umbrella only)",,,,,3193,0.2,2949,8.3,48.2,53.6
+All articles,"Unmatched: affiliation, no ROR matched",,,,,91338,5.6,83175,9.8,40.3,52.2
+All articles,Unmatched: no affiliation in the PubMed record,,,,,55995,3.4,57377,-2.4,15.6,35.3
+All articles,Unmatched total (not in the groups above),,,,,150526,9.3,143501,4.9,31.2,46.0
+All articles,Total articles,,,,,1624547,100.0,1558640,4.2,47.3,56.4

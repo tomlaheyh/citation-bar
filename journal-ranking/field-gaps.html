@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PubMed Journal Gaps</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tomlaheyh.github.io/citation-bar/journal-ranking/field-gaps.html">
+<meta name="description" content="The 1,000 largest journals in PubMed this year, ranked by the fields their articles arrive without: DOI, affiliation, ORCID, received and accepted dates, online date, keywords and conflict-of-interest statement. Free, with CSV export.">
+<meta name="author" content="PubMed Citation Bar">
+<meta name="theme-color" content="#005a8c">
+<link rel="icon" href="../assets/icon128.png" type="image/png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f8f9fb;
+    --surface: #ffffff;
+    --border: #d0d5dd;
+    --text: #1a1a2e;
+    --text-muted: #64748b;
+    --accent: #1e40af;
+    --accent-light: #dbeafe;
+    --section-bg: #e8f0fe;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 24px 20px;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--accent);
+    padding: 20px 0;
+    margin-bottom: 24px;
+  }
+
+  header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  h1 { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+  .subtitle { font-size: 0.85rem; color: var(--text-muted); }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .note-bar {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* Search */
+  .search-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .search-bar input {
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 300px;
+    outline: none;
+  }
+
+  .search-bar input:focus { border-color: var(--accent); }
+
+  .search-bar .count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* Table */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: auto;
+    max-height: 80vh;
+    margin-bottom: 24px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    padding: 9px 10px;
+    text-align: right;
+    white-space: nowrap;
+    z-index: 2;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  thead th:hover { background: #163380; }
+
+  thead th.sort-asc .hdr-lbl::after { content: ' ▲'; font-size: 0.65rem; }
+  thead th.sort-desc .hdr-lbl::after { content: ' ▼'; font-size: 0.65rem; }
+
+  /* Report-wide figures shown as a second line in a few headers */
+  .hdr-sum {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 400;
+    line-height: 1.35;
+    opacity: 0.95;
+  }
+  .hdr-sum .change-up { color: #bbf7d0; }
+  .hdr-sum .change-down { color: #fecaca; }
+
+  thead th:nth-child(1) { text-align: center; width: 50px; }
+  thead th:nth-child(2) { text-align: left; width: 90px; }
+  thead th:nth-child(3) { text-align: right; width: 60px; }   /* SJR */
+  thead th:nth-child(4) { text-align: left; min-width: 140px; } /* Journal Title */
+
+  /* Medline %, FreeFull %, ORCID %, Retract: tighter horizontal padding than
+     their neighbours (8px vs 10px). These columns are content-sized, so padding
+     is the only lever that narrows them without clipping the header text, which
+     floors each column at its own label width. */
+  thead th:nth-child(5), tbody td:nth-child(5),
+  thead th:nth-child(6), tbody td:nth-child(6),
+  thead th:nth-child(7), tbody td:nth-child(7),
+  thead th:nth-child(8), tbody td:nth-child(8) { padding-left: 8px; padding-right: 8px; }
+
+  tbody td {
+    padding: 5px 10px;
+    text-align: right;
+    border-bottom: 1px solid #eef0f4;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+  }
+
+  tbody td:nth-child(1) {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+  }
+
+  tbody td:nth-child(2) {
+    text-align: left;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  /* SJR column (numeric, right-aligned, subtly emphasized) */
+  tbody td:nth-child(3) {
+    font-size: 0.72rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Daily-chart icon after the ISSN */
+  .daily-btn { background: none; border: 0; padding: 0 0 0 4px; color: var(--accent); vertical-align: middle; line-height: 0; }
+  .daily-btn svg { width: 10px; height: 10px; }
+
+  /* Journal title: one line, cut off with an ellipsis; full name on hover */
+  tbody td:nth-child(4) .jt {
+    display: inline-block;
+    max-width: 136px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+
+  /* Change vs the same months of the prior year, beside Total */
+  /* Fixed-width box so every Total lines up on its last digit, whatever the
+     marker says. 5ch fits "▲999%"; the few longer ones spill into the padding. */
+  .chg { display: inline-block; width: 5ch; text-align: left; font-size: 0.68rem; margin-left: 4px; }
+  .change-up { color: #16a34a; }
+  .change-down { color: #dc2626; }
+  .change-flat { color: var(--text-muted); }
+
+  tbody td:nth-child(4) {
+    text-align: left;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.82rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  tbody td.pct-cell {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  /* Retractions column: muted by default, flagged red when non-zero */
+  tbody td.retr-cell {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+  tbody td.retr-hit {
+    color: #b91c1c;
+    font-weight: 600;
+  }
+  /* Withdrawn-preprint count ("W25"): amber, distinct from retraction red */
+  tbody td.withdrawn-hit {
+    color: #b45309;
+    font-weight: 600;
+  }
+
+  tbody td:nth-child(4) a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+  }
+  tbody td:nth-child(4) a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    border-bottom-style: solid;
+  }
+
+  /* SJR column link to SCImago profile */
+  tbody td:nth-child(3) a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+  }
+  tbody td:nth-child(3) a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    border-bottom-style: solid;
+  }
+
+  /* Retractions link: keep the cell's red emphasis, signal clickability */
+  tbody td.retr-cell a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+  }
+  tbody td.retr-cell a:hover {
+    border-bottom-style: solid;
+  }
+
+  tbody tr:hover { background: #f7f9fc; }
+  tbody tr:nth-child(even) { background: #fafbfd; }
+  tbody tr:nth-child(even):hover { background: #f7f9fc; }
+
+  /* Top 10 highlight */
+  tbody tr.top10 td:nth-child(1) { font-weight: 700; color: var(--accent); }
+  tbody tr.top10 td:nth-child(4) { font-weight: 600; }
+
+  .status-bar .btn, .search-bar .btn {
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .status-bar .btn:hover, .search-bar .btn:hover { background: var(--accent-light); border-color: var(--accent); }
+  .status-bar .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Total column bracket styling */
+  thead th.total-col {
+    text-align: center;
+    border-left: 2px solid rgba(255,255,255,0.4);
+    border-right: 2px solid rgba(255,255,255,0.4);
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  tbody td.total-cell {
+    border-left: 2px solid var(--border);
+    border-right: 2px solid var(--border);
+    padding-left: 14px;
+    padding-right: 14px;
+    font-weight: 600;
+  }
+
+  /* Gap before months */
+  thead th.month-first {
+    padding-left: 16px;
+  }
+  tbody td.month-first {
+    padding-left: 16px;
+  }
+
+  /* Months the data file marks as incomplete (Flag_Months) */
+  tbody td.flag-month {
+    outline: 2px solid #dc2626;
+    outline-offset: -2px;
+  }
+
+  /* Notes the data file carries (Flag_Note), shown above the table */
+  .flag-note {
+    background: #fef2f2;
+    border-left: 3px solid #dc2626;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    color: #7f1d1d;
+    margin-bottom: 12px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .flag-note a {
+    color: #7f1d1d;
+    text-decoration: underline;
+  }
+
+  .footnote {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    line-height: 1.6;
+  }
+  /* Per-journal daily [crdt] chart, opened from the icon after the ISSN */
+  #dailyPanel { display: none; position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
+  #dailyPanel .daily-close { position: absolute; top: 4px; right: 8px; background: none; border: 0; font-size: 1.3rem; line-height: 1; color: var(--text-muted); padding: 2px 4px; }
+  #dailyPanel .daily-close:hover { color: var(--text); }
+  #dailyPanel.open { display: block; }
+  #dailyPanel .sr-title { font-weight: 600; font-size: 1.8rem; padding-right: 24px; }
+  #dailyPanel .sr-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; }
+  #dailyChart svg { display: block; width: 100%; height: auto; }
+  #dailyChart text { font-size: 10px; fill: var(--text-muted); font-family: inherit; }
+  #dailyChart .grid { stroke: var(--border); stroke-width: 1; }
+
+  /* ---- Missing-fields page additions ---- */
+  tbody td.gap-none  { color: #b91c1c; font-weight: 600; font-size: 0.72rem; }   /* under 5% have it: not sent */
+  tbody td.gap-most  { color: #b45309; font-weight: 600; font-size: 0.72rem; }   /* 5-50% have it */
+  tbody td.gap-some  { color: var(--text); font-size: 0.72rem; }                 /* 50-95% have it */
+  tbody td.gap-ok    { color: #b6bec9; font-size: 0.72rem; }                     /* 95%+ have it */
+  thead th.field-first, tbody td.field-first { padding-left: 16px; }
+  .legend span { display: inline-block; margin-right: 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; }
+  tbody td:nth-child(2) { white-space: nowrap; }
+  .btn { font-family: inherit; font-size: 0.8rem; font-weight: 600; padding: 7px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; }
+  .btn:hover { background: var(--accent-light); border-color: var(--accent); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .back-link { font-size: 0.85rem; }
+  .back-link a { color: var(--accent); }
+</style>
+</head>
+<body>
+<script src="../siteNav.js"></script>
+
+<div class="container" style="padding-top:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+    <span></span>
+    <span style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:0.82rem;color:var(--text-muted)" id="statusText">Loading...</span>
+      <span style="font-size:0.82rem;color:var(--text-muted)" id="reportPeriod"></span>
+      <button class="btn" id="exportBtn" onclick="exportCSV()" disabled>Export CSV</button>
+    </span>
+  </div>
+  <div class="note-bar" style="margin-bottom:12px"><b>Which journals reach PubMed with fields missing.</b> The 1,000 journals with the most PubMed records this year, counted on their articles that have an abstract (so letters and editorials do not distort the rates). Each percentage is the share of a journal's articles that arrive <b>with</b> that field: 100% means every article has it, 0% means the journal does not send it. <b>Missing</b> is the number of missing fields summed over all of the journal's articles: what PubMed would gain if the journal sent everything. It combines size and severity, so a large journal missing one field ranks above a small journal missing all of them. The table is ranked by it. <b>Avg</b> is the missing fields per article (0 to 7). Click any header to sort.
+    <div class="legend" style="margin-top:6px"><span style="color:#b91c1c;font-weight:600">under 5% not sent</span><span style="color:#b45309;font-weight:600">5&ndash;50% mostly missing</span><span style="color:var(--text)">50&ndash;95% partly missing</span><span style="color:#94a3b8">95%+ sent</span></div>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search by journal title, ISSN or publisher..." onkeydown="if(event.key==='Enter')filterTable()">
+    <button class="btn" onclick="filterTable()">Search</button>
+    <button class="btn" onclick="document.getElementById('searchInput').value='';filterTable()">Clear</button>
+    <span class="count" id="rowCount"></span>
+    <a href="journal-ranking.html" style="margin-left:auto;font-size:0.85rem;font-weight:600;color:var(--accent)">&larr; Journal Ranking</a>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr id="tableHead"></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="footnote" id="footnote">
+    Journals and articles are counted by PubMed create date [crdt], from the PubMed records as NLM distributes them. A field counts as present when the record carries it: a DOI among the article ids; at least one author affiliation; at least one author ORCID; a "received" and an "accepted" date in the record history (scored together as one field, "review dates", missing when either is absent); an electronic publication date, or an issue date that includes the day; at least one keyword; a conflict-of-interest statement. A field missing in PubMed may still exist on the publisher's site or in Crossref: this report shows what was sent to PubMed, not what the journal collects. SJR is the SCImago Journal Rank. Size is the journal's rank by PubMed records this year.
+  </div>
+</div>
+
+<script>
+let allRows = [];
+let sortedFiltered = [];
+let renderedCount = 0;
+const PAGE_SIZE = 100;
+let sortCol = 0;
+let sortDir = 'asc';
+let RAW_CSV = '';
+let REPORT_LABEL = '';      // e.g. "Jan-Nov 2026", from the file's stamp
+let LINK_RANGE = '';        // PubMed [crdt] range for the title links
+let GRAND = null;
+
+// The eight fields, in file order: header name in the CSV, label on the page.
+const FIELDS = [
+  { col: 'DOI_Pct',         label: 'DOI',      name: 'a DOI' },
+  { col: 'Affiliation_Pct', label: 'Affil',    name: 'an author affiliation' },
+  { col: 'ORCID_Pct',       label: 'ORCID',    name: 'an author ORCID' },
+  { col: 'Received_Pct',    label: 'Received', name: 'a received date' },
+  { col: 'Accepted_Pct',    label: 'Accepted', name: 'an accepted date' },
+  { col: 'Online_Date_Pct', label: 'Online',   name: 'an online publication date' },
+  { col: 'Keywords_Pct',    label: 'Keywords', name: 'keywords' },
+  { col: 'COI_Pct',         label: 'COI',      name: 'a conflict-of-interest statement' }
+];
+
+function splitCSVLine(line) {
+  const cells = [];
+  let current = '';
+  let inQuotes = false;
+  for (let c = 0; c < line.length; c++) {
+    const ch = line[c];
+    if (ch === '"') { inQuotes = !inQuotes; }
+    else if (ch === ',' && !inQuotes) { cells.push(current.trim()); current = ''; }
+    else { current += ch; }
+  }
+  cells.push(current.trim());
+  return cells;
+}
+
+function attr(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+// Line 1 is the stamp ("Journal Missing Fields YTD","Jan-Nov 2026","Through 2026-11-30",...),
+// line 2 the column header. Columns are found by name, so the file can gain columns later.
+function parseCSV(text) {
+  const lines = text.trim().split(/\r?\n/);
+  const stamp = splitCSVLine(lines[0]);
+  const head = splitCSVLine(lines[1]);
+  const col = name => head.indexOf(name);
+  const num = (cells, name) => { const i = col(name); return i >= 0 ? (parseFloat(cells[i]) || 0) : 0; };
+  const str = (cells, name) => { const i = col(name); return i >= 0 ? (cells[i] || '') : ''; };
+  const rows = [];
+  for (let i = 2; i < lines.length; i++) {
+    const cells = splitCSVLine(lines[i]);
+    if (cells.length < 10) continue;
+    rows.push({
+      rank: num(cells, 'Rank'), issn: str(cells, 'ISSN'), sjr: num(cells, 'SJR'),
+      title: str(cells, 'Journal Title'), publisher: str(cells, 'Publisher'),
+      records: num(cells, 'Records'), sizeRank: num(cells, 'Size_Rank'),
+      articles: num(cells, 'Articles'), items: num(cells, 'Missing_Items'),
+      avg: num(cells, 'Avg_Missing'), notSent: str(cells, 'Not_Sent'),
+      pct: FIELDS.map(f => num(cells, f.col))
+    });
+  }
+  let label = '', through = '';
+  for (const c of stamp) {
+    if (/^[A-Z][a-z]{2}(-[A-Z][a-z]{2})? \d{4}/.test(c) && !label) label = c;
+    const m = /^Through (\d{4})-(\d{2})-(\d{2})$/.exec(c);
+    if (m) through = `${m[1]}/01/01:${m[1]}/${m[2]}/${m[3]}`;
+  }
+  return { rows, label, through };
+}
+
+const COLS = [
+  { label: 'Rank', key: 'rank' },
+  { label: 'ISSN', key: 'issn' },
+  { label: 'SJR', key: 'sjr' },
+  { label: 'Journal Title', key: 'title' },
+  { label: 'Articles', key: 'articles' },
+  { label: 'Missing', key: 'items' },
+  { label: 'Avg', key: 'avg' },
+  ...FIELDS.map((f, i) => ({ label: f.label, key: 'pct_' + i })),
+  { label: 'Size', key: 'sizeRank' }
+];
+
+function cellValue(row, key) {
+  return key.startsWith('pct_') ? row.pct[parseInt(key.slice(4))] : row[key];
+}
+
+function headerSum(key) {
+  if (!GRAND) return '';
+  if (key === 'articles') return `<div class="hdr-sum">${GRAND.articles.toLocaleString()}</div>`;
+  if (key === 'items') return `<div class="hdr-sum">${GRAND.items.toLocaleString()}</div>`;
+  if (key === 'avg') return `<div class="hdr-sum">${(GRAND.items / GRAND.articles).toFixed(2)}</div>`;
+  if (key.startsWith('pct_')) return `<div class="hdr-sum">${GRAND.pct[parseInt(key.slice(4))].toFixed(0)}%</div>`;
+  return '';
+}
+
+function headerTip(key) {
+  const n = allRows.length.toLocaleString();
+  if (key === 'rank') return 'Rank by Missing: the most missing fields in total first.';
+  if (key === 'articles') return `Articles with an abstract added to PubMed, ${REPORT_LABEL}. Second line: all ${n} journals.`;
+  if (key === 'items') return `Missing fields summed over the journal's articles (0 to 7 per article). Second line: all ${n} journals. Search does not change these figures.`;
+  if (key === 'avg') return 'Missing fields per article, 0 to 7. Second line: all journals together.';
+  if (key === 'sizeRank') return 'Rank by PubMed records this year (1 = the largest journal).';
+  if (key.startsWith('pct_')) {
+    const f = FIELDS[parseInt(key.slice(4))];
+    return `Share of the journal's articles that reach PubMed with ${f.name}. Second line: all ${n} journals together.`;
+  }
+  return '';
+}
+
+function buildHeader() {
+  const head = document.getElementById('tableHead');
+  head.innerHTML = '';
+  COLS.forEach((col, idx) => {
+    const th = document.createElement('th');
+    th.innerHTML = `<span class="hdr-lbl">${col.label}</span>${headerSum(col.key)}`;
+    const tip = headerTip(col.key);
+    if (tip) th.title = tip;
+    let cls = '';
+    if (idx === sortCol) cls = sortDir === 'asc' ? 'sort-asc' : 'sort-desc';
+    if (col.key === 'items') cls += ' total-col';
+    if (col.key === 'pct_0') cls += ' field-first';
+    th.className = cls.trim();
+    th.addEventListener('click', () => {
+      if (sortCol === idx) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      else { sortCol = idx; sortDir = ['title', 'issn', 'rank', 'sizeRank'].includes(col.key) || col.key.startsWith('pct_') ? 'asc' : 'desc'; }
+      renderRows();
+      buildHeader();
+    });
+    head.appendChild(th);
+  });
+}
+
+function gapClass(p) {
+  return p < 5 ? 'gap-none' : p < 50 ? 'gap-most' : p < 95 ? 'gap-some' : 'gap-ok';
+}
+
+function buildRowHTML(r) {
+  const isValidISSN = /^\d{4}-\d{3}[\dXx]$/.test(r.issn);
+  const term = isValidISSN ? `${LINK_RANGE} [crdt] ${r.issn} [ta]` : `${LINK_RANGE} [crdt] "${r.title}" [ta]`;
+  const url = 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(term);
+  const tip = r.title + (r.publisher ? ' — ' + r.publisher : '') + ' (open in PubMed)';
+  const titleCell = `<span class="jt" title="${attr(tip)}"><a href="${url}" target="_blank">${r.title}</a></span>`;
+  const notSent = r.notSent ? r.notSent.split('|').join(', ').replace(/_/g, ' ') : 'none';
+  const itemsTip = `${r.items.toLocaleString()} missing fields over ${r.articles.toLocaleString()} articles (${r.avg.toFixed(2)} per article). Not sent at all: ${notSent}.`;
+  let row = `<tr${r.rank <= 10 ? ' class="top10"' : ''}>`;
+  row += `<td>${r.rank}</td><td>${r.issn}</td><td>${r.sjr > 0 ? r.sjr.toFixed(2) : ''}</td><td>${titleCell}</td>`;
+  row += `<td>${r.articles.toLocaleString()}</td>`;
+  row += `<td class="total-cell" title="${attr(itemsTip)}">${r.items.toLocaleString()}</td>`;
+  row += `<td class="pct-cell">${r.avg.toFixed(2)}</td>`;
+  r.pct.forEach((p, i) => {
+    if (!r.articles) { row += `<td class="gap-ok${i === 0 ? ' field-first' : ''}"></td>`; return; }
+    const t = `${p.toFixed(1)}% of ${r.title} articles reach PubMed with ${FIELDS[i].name}`;
+    row += `<td class="${gapClass(p)}${i === 0 ? ' field-first' : ''}" title="${attr(t)}">${p.toFixed(0)}%</td>`;
+  });
+  row += `<td class="pct-cell">${r.sizeRank}</td></tr>`;
+  return row;
+}
+
+function renderRows() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = q ? allRows.filter(r => r.title.toLowerCase().includes(q) || r.issn.toLowerCase().includes(q) ||
+                                           r.publisher.toLowerCase().includes(q)) : allRows;
+  const key = COLS[sortCol].key;
+  sortedFiltered = filtered.slice().sort((a, b) => {
+    const va = cellValue(a, key), vb = cellValue(b, key);
+    const cmp = typeof va === 'string' ? va.localeCompare(vb) : va - vb;
+    return (sortDir === 'asc' ? cmp : -cmp) || a.rank - b.rank;
+  });
+  const n = Math.min(PAGE_SIZE, sortedFiltered.length);
+  document.getElementById('tableBody').innerHTML = sortedFiltered.slice(0, n).map(buildRowHTML).join('');
+  renderedCount = n;
+  const wrap = document.querySelector('.table-wrap');
+  if (wrap) wrap.scrollTop = 0;
+  updateRowCount();
+}
+
+function appendNextPage() {
+  if (renderedCount >= sortedFiltered.length) return;
+  const end = Math.min(renderedCount + PAGE_SIZE, sortedFiltered.length);
+  document.getElementById('tableBody').insertAdjacentHTML('beforeend',
+    sortedFiltered.slice(renderedCount, end).map(buildRowHTML).join(''));
+  renderedCount = end;
+  updateRowCount();
+}
+
+function updateRowCount() {
+  const q = document.getElementById('searchInput').value;
+  document.getElementById('rowCount').textContent = q
+    ? `Showing ${renderedCount} of ${sortedFiltered.length} matches (${allRows.length} total)`
+    : `Showing ${renderedCount} of ${allRows.length} journals`;
+}
+
+function filterTable() { renderRows(); }
+
+function exportCSV() {
+  const blob = new Blob([RAW_CSV], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'journal-missing-fields.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function init() {
+  try {
+    const resp = await fetch('Field_Gaps_YTD.csv?_=' + Date.now());
+    if (!resp.ok) throw new Error('Data file not found');
+    RAW_CSV = await resp.text();
+    const { rows, label, through } = parseCSV(RAW_CSV);
+    allRows = rows;
+    REPORT_LABEL = label;
+    LINK_RANGE = through;
+    const articles = rows.reduce((s, r) => s + r.articles, 0);
+    GRAND = {
+      articles, items: rows.reduce((s, r) => s + r.items, 0),
+      pct: FIELDS.map((f, i) => articles ? rows.reduce((s, r) => s + r.pct[i] * r.articles, 0) / articles : 0)
+    };
+    document.title = `PubMed Journal Gaps ${label}`;
+    document.getElementById('reportPeriod').textContent = `${rows.length} journals ranked by missing fields — ${label} YTD`;
+    document.getElementById('statusText').textContent = `${rows.length} journals loaded`;
+    buildHeader();
+    renderRows();
+    document.querySelector('.table-wrap').addEventListener('scroll', e => {
+      const w = e.currentTarget;
+      if (w.scrollTop + w.clientHeight >= w.scrollHeight - 400) appendNextPage();
+    });
+    document.getElementById('exportBtn').disabled = false;
+  } catch (e) {
+    document.getElementById('statusText').textContent = 'Error loading data: ' + e.message;
+  }
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>

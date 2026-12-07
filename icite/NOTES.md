@@ -54,8 +54,8 @@ Each run pushes three files to the `icite/` folder of both repos in
 
 | Repo | Local clone |
 |---|---|
-| `tomlaheyh/citation-bar` | `C:\_data\Journal_Ranking\GitHub Push\citation-bar` |
-| `tomlaheyh/ref-lookup` | `C:\_data\Journal_Ranking\GitHub Push\ref-lookup` |
+| `tomlaheyh/citation-bar` | `C:\_data\GitHub Push\citation-bar` |
+| `tomlaheyh/ref-lookup` | `C:\_data\GitHub Push\ref-lookup` |
 
 Files: `iCite_Last12M.csv`, `icite_version.json`, `NOTES.md`.
 
