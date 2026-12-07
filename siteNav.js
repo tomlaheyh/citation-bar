@@ -32,6 +32,7 @@
     { title: 'PubMed Filters Report',  href: '/filters/filters.html' },
     { title: 'PubMed MeSH Counts',     href: '/mesh/mesh.html' },
     { title: 'PubMed Journal Ranking', href: '/journal-ranking/journal-ranking.html' },
+    { title: 'PubMed Journal Gaps',    href: '/journal-ranking/field-gaps.html' },
     { title: 'PubMed Drift Report',    href: '/drift/drift-report.html' },
     { title: 'PubMed ORCID Ranking',   href: '/orcid-ranking/orcid-ranking.html' },
     { title: 'PubMed ROR Ranking',     href: '/ror-ranking/ror-ranking.html' },
