@@ -18,12 +18,12 @@
   "2026-09",
   "2026-10"
  ],
- "built_utc": "2026-11-14T21:27:01Z",
+ "built_utc": "2026-12-07T05:15:29Z",
  "rows": 41547,
  "top_n": 40000,
  "csv_file": "iCite_Last12M.csv",
- "csv_bytes": 6683097,
- "csv_sha256": "941ee8eb42fe8d2c528fa1f6e95ee453b771193c86012dd6d26f6f0c2029c598",
+ "csv_bytes": 6683096,
+ "csv_sha256": "1c1008f6b78c7d7400e2822fb3a0ce04d1d9b0b1189c62d25b3483dd31f2ef43",
  "columns": [
   "Rank",
   "PMID",
